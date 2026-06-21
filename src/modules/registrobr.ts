@@ -4,12 +4,8 @@ import { getRegistroBr } from "../client/registrobr";
 export const registrobr = new Elysia({
   prefix: "/registrobr",
   name: "registrobr",
-}).get(
-  "/v1/:domain",
-  ({ params: { domain } }) => getRegistroBr(domain),
-  {
-    params: t.Object({
-      domain: t.String({ minLength: 1 }),
-    }),
-  },
-);
+}).get("/v1/:domain", ({ params: { domain } }) => getRegistroBr(domain), {
+  params: t.Object({
+    domain: t.String({ minLength: 1 }),
+  }),
+});

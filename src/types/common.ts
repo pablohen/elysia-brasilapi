@@ -4,7 +4,4 @@ export interface ErrorMessage {
   name?: string;
 }
 
-export type QueryParams = Record<
-  string,
-  string | number | boolean | undefined | null
->;
+export type QueryParams = Record<string, string | number | boolean | undefined | null>;

@@ -24,10 +24,7 @@ function buildQueryString(query?: object): string {
   return serialized ? `?${serialized}` : "";
 }
 
-export async function brasilApiGet<T>(
-  path: string,
-  query?: object,
-): Promise<T> {
+export async function brasilApiGet<T>(path: string, query?: object): Promise<T> {
   const url = `${BRASILAPI_BASE_URL}${path}${buildQueryString(query)}`;
   const response = await fetch(url);
 

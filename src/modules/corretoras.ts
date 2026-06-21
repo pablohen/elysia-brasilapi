@@ -6,12 +6,8 @@ export const corretoras = new Elysia({
   name: "corretoras",
 })
   .get("/v1", () => listCorretoras())
-  .get(
-    "/v1/:cnpj",
-    ({ params: { cnpj } }) => getCorretora(cnpj),
-    {
-      params: t.Object({
-        cnpj: t.String({ minLength: 14, maxLength: 18 }),
-      }),
-    },
-  );
+  .get("/v1/:cnpj", ({ params: { cnpj } }) => getCorretora(cnpj), {
+    params: t.Object({
+      cnpj: t.String({ minLength: 14, maxLength: 18 }),
+    }),
+  });

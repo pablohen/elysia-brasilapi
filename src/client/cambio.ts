@@ -1,5 +1,5 @@
-import { brasilApiGet } from "./http";
 import type { CambioCotacao, Moeda } from "../types/cambio";
+import { brasilApiGet } from "./http";
 
 export const listMoedas = () => brasilApiGet<Moeda[]>("/cambio/v1/moedas");
 

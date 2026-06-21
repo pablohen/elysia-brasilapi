@@ -1,4 +1,3 @@
-import { brasilApiGet } from "./http";
 import type {
   TussAutocompleteQuery,
   TussListagem,
@@ -6,12 +5,11 @@ import type {
   TussSearchQuery,
   TussTermo,
 } from "../types/tuss";
+import { brasilApiGet } from "./http";
 
-export const listTuss = (query?: TussListQuery) =>
-  brasilApiGet<TussListagem>("/tuss/v1", query);
+export const listTuss = (query?: TussListQuery) => brasilApiGet<TussListagem>("/tuss/v1", query);
 
-export const getTuss = (tuss: string) =>
-  brasilApiGet<TussTermo>(`/tuss/v1/${tuss}`);
+export const getTuss = (tuss: string) => brasilApiGet<TussTermo>(`/tuss/v1/${tuss}`);
 
 export const searchTuss = (query?: TussSearchQuery) =>
   brasilApiGet<TussListagem>("/tuss/v1/search", query);

@@ -3,15 +3,11 @@ import { getUf, listMunicipios, listUfs } from "../client/ibge";
 
 export const ibge = new Elysia({ prefix: "/ibge", name: "ibge" })
   .get("/uf/v1", () => listUfs())
-  .get(
-    "/uf/v1/:code",
-    ({ params: { code } }) => getUf(code),
-    {
-      params: t.Object({
-        code: t.String({ minLength: 1 }),
-      }),
-    },
-  )
+  .get("/uf/v1/:code", ({ params: { code } }) => getUf(code), {
+    params: t.Object({
+      code: t.String({ minLength: 1 }),
+    }),
+  })
   .get(
     "/municipios/v1/:siglaUF",
     ({ params: { siglaUF }, query }) => listMunicipios(siglaUF, query),

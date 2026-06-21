@@ -1,6 +1,5 @@
-import { Elysia } from "elysia";
 import { swagger } from "@elysiajs/swagger";
-import { errorHandler } from "./plugins/error-handler";
+import { Elysia } from "elysia";
 import {
   banks,
   cambio,
@@ -21,6 +20,7 @@ import {
   tickers,
   tuss,
 } from "./modules";
+import { errorHandler } from "./plugins/error-handler";
 
 export const app = new Elysia()
   .get("/", () => ({
@@ -35,8 +35,7 @@ export const app = new Elysia()
         info: {
           title: "elysia-brasilapi",
           version: "1.0.0",
-          description:
-            "Typed Elysia wrapper for Brasil API (https://brasilapi.com.br/docs)",
+          description: "Typed Elysia wrapper for Brasil API (https://brasilapi.com.br/docs)",
         },
       },
     }),
