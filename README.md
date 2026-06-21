@@ -162,3 +162,16 @@ src/
 | `bun run check` | Run Biome check with auto-fix |
 | `bun run lint` | Run Biome linter |
 | `bun run format` | Format code with Biome |
+| `bun run test` | Run the full mocked test suite |
+| `bun run test:watch` | Run tests in watch mode |
+
+## Testing
+
+Tests live under `tests/` and use Bun's built-in runner (`bun:test`). No network is required — `fetch` is mocked at the HTTP client layer.
+
+Route tests exercise the full stack via `app.handle()` (module → client → `brasilApiGet`). Shared utilities are in `tests/helpers/`; per-domain route matrices are in `tests/routes/`.
+
+```bash
+bun run test
+bun run test:watch
+```
