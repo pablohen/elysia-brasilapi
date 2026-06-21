@@ -1,5 +1,6 @@
 {
   "name": "elysia-brasilapi",
+  "description": "Typed Elysia wrapper for Brasil API. Provides both a local HTTP mirror and an importable typed client.",
   "version": "1.0.50",
   "scripts": {
     "dev": "bun run --watch src/index.ts",
@@ -20,7 +21,9 @@
   },
   "exports": {
     ".": "./src/index.ts",
-    "./client": "./src/client/index.ts"
+    "./app": "./src/app.ts",
+    "./client": "./src/client/index.ts",
+    "./modules": "./src/modules/index.ts"
   },
   "module": "src/index.ts"
 }

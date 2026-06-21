@@ -1,3 +1,4 @@
+export { errorHandler } from "../plugins/error-handler";
 export { banks } from "./banks";
 export { cambio } from "./cambio";
 export { cep } from "./cep";
