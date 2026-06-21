@@ -1,5 +1,4 @@
 import { BRASILAPI_BASE_URL } from "./config";
-import type { QueryParams } from "../types/common";
 
 export class BrasilApiError extends Error {
   constructor(
@@ -11,7 +10,7 @@ export class BrasilApiError extends Error {
   }
 }
 
-function buildQueryString(query?: QueryParams): string {
+function buildQueryString(query?: object): string {
   if (!query) return "";
 
   const params = new URLSearchParams();
@@ -27,7 +26,7 @@ function buildQueryString(query?: QueryParams): string {
 
 export async function brasilApiGet<T>(
   path: string,
-  query?: QueryParams,
+  query?: object,
 ): Promise<T> {
   const url = `${BRASILAPI_BASE_URL}${path}${buildQueryString(query)}`;
   const response = await fetch(url);
